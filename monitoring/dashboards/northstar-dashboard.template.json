@@ -1,0 +1,447 @@
+{
+  "widgets": [
+    {
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## 1 \u00b7 Infrastructure \u2014 endpoint instance (CPU is per-core sum, 0\u2013200% on 2 vCPU; alarm at 160)"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 1,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "us-east-1",
+        "title": "CPU utilization (%) by variant",
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [
+            "/aws/sagemaker/Endpoints",
+            "CPUUtilization",
+            "EndpointName",
+            "northstar-churn-prod",
+            "VariantName",
+            "champion"
+          ],
+          [
+            "...",
+            "canary"
+          ]
+        ],
+        "stat": "Average",
+        "period": 300,
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "P3 cpu-high (80% of machine)",
+              "value": 160
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 1,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "us-east-1",
+        "title": "Memory utilization (%) by variant",
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [
+            "/aws/sagemaker/Endpoints",
+            "MemoryUtilization",
+            "EndpointName",
+            "northstar-churn-prod",
+            "VariantName",
+            "champion"
+          ],
+          [
+            "...",
+            "canary"
+          ]
+        ],
+        "stat": "Average",
+        "period": 300,
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "P4 memory-high",
+              "value": 85
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 7,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## 2 \u00b7 Pipeline \u2014 Glue jobs (failures via EventBridge Glue Job State Change)"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 8,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "us-east-1",
+        "title": "Glue job failures (EventBridge rule matches)",
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [
+            "AWS/Events",
+            "TriggeredRules",
+            "RuleName",
+            "northstar-glue-job-failed"
+          ]
+        ],
+        "stat": "Sum",
+        "period": 300,
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "P3 any failure",
+              "value": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 8,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "us-east-1",
+        "title": "Glue completed / failed tasks",
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [
+            "Glue",
+            "glue.driver.aggregate.numCompletedTasks",
+            "JobName",
+            "northstar-dev-transform",
+            "JobRunId",
+            "ALL",
+            "Type",
+            "count"
+          ],
+          [
+            "...",
+            "northstar-dev-feature-engineer",
+            ".",
+            ".",
+            ".",
+            "."
+          ],
+          [
+            "Glue",
+            "glue.driver.aggregate.numFailedTasks",
+            "JobName",
+            "northstar-dev-transform",
+            "JobRunId",
+            "ALL",
+            "Type",
+            "count"
+          ],
+          [
+            "...",
+            "northstar-dev-feature-engineer",
+            ".",
+            ".",
+            ".",
+            "."
+          ]
+        ],
+        "stat": "Sum",
+        "period": 300
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 14,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## 3 \u00b7 Model \u2014 Evidently drift (PSI > 0.2 / KS p < 0.05), published by monitoring/publish_metrics.py"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 15,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "us-east-1",
+        "title": "Drift detected (1 = any feature drifted)",
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [
+            "NorthStar/ChurnModel",
+            "DriftDetected",
+            "EndpointName",
+            "northstar-churn-prod"
+          ]
+        ],
+        "stat": "Maximum",
+        "period": 3600,
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "P3 drift-detected",
+              "value": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 15,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "us-east-1",
+        "title": "Drifted feature count",
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [
+            "NorthStar/ChurnModel",
+            "DriftViolationCount",
+            "EndpointName",
+            "northstar-churn-prod"
+          ]
+        ],
+        "stat": "Maximum",
+        "period": 3600
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 21,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## 4 \u00b7 Application \u2014 ModelLatency in MICROSECONDS (SLO 20000 \u00b7 P2 200000 \u00b7 P1 500000)"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 22,
+      "width": 16,
+      "height": 6,
+      "properties": {
+        "region": "us-east-1",
+        "title": "Champion ModelLatency p50 / p95 / p99 (\u00b5s)",
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [
+            "AWS/SageMaker",
+            "ModelLatency",
+            "EndpointName",
+            "northstar-churn-prod",
+            "VariantName",
+            "champion",
+            {
+              "stat": "p50",
+              "label": "p50"
+            }
+          ],
+          [
+            "...",
+            {
+              "stat": "p95",
+              "label": "p95"
+            }
+          ],
+          [
+            "...",
+            {
+              "stat": "p99",
+              "label": "p99"
+            }
+          ]
+        ],
+        "stat": "Average",
+        "period": 60,
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "SLO 20 ms",
+              "value": 20000
+            },
+            {
+              "label": "P2 200 ms",
+              "value": 200000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 22,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "region": "us-east-1",
+        "title": "Invocations and errors",
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [
+            "AWS/SageMaker",
+            "Invocations",
+            "EndpointName",
+            "northstar-churn-prod",
+            "VariantName",
+            "champion"
+          ],
+          [
+            "...",
+            "canary"
+          ],
+          [
+            "AWS/SageMaker",
+            "Invocation5XXErrors",
+            "EndpointName",
+            "northstar-churn-prod",
+            "VariantName",
+            "champion"
+          ],
+          [
+            "AWS/SageMaker",
+            "Invocation4XXErrors",
+            "EndpointName",
+            "northstar-churn-prod",
+            "VariantName",
+            "champion"
+          ]
+        ],
+        "stat": "Sum",
+        "period": 60
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 28,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## 5 \u00b7 Business \u2014 churn alert volume (proxy for retention campaign size)"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 29,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "us-east-1",
+        "title": "Churn alert volume (score \u2265 0.5)",
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [
+            "NorthStar/ChurnModel",
+            "ChurnAlertVolume",
+            "EndpointName",
+            "northstar-churn-prod"
+          ],
+          [
+            "NorthStar/ChurnModel",
+            "PredictionVolume",
+            "EndpointName",
+            "northstar-churn-prod"
+          ]
+        ],
+        "stat": "Maximum",
+        "period": 3600
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 29,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "region": "us-east-1",
+        "title": "Churn alert volume vs 7-day avg (%)",
+        "view": "timeSeries",
+        "stacked": false,
+        "metrics": [
+          [
+            "NorthStar/ChurnModel",
+            "ChurnAlertVolumeChangePct",
+            "EndpointName",
+            "northstar-churn-prod"
+          ]
+        ],
+        "stat": "Minimum",
+        "period": 3600,
+        "annotations": {
+          "horizontal": [
+            {
+              "label": "P2 volume drop",
+              "value": -30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "alarm",
+      "x": 0,
+      "y": 35,
+      "width": 24,
+      "height": 4,
+      "properties": {
+        "title": "NorthStar alarms",
+        "alarms": [
+          "arn:aws:cloudwatch:us-east-1:ACCOUNT_ID:alarm:northstar-p1-endpoint-5xx-errors",
+          "arn:aws:cloudwatch:us-east-1:ACCOUNT_ID:alarm:northstar-p1-latency-p95-critical",
+          "arn:aws:cloudwatch:us-east-1:ACCOUNT_ID:alarm:northstar-p2-latency-p95-high",
+          "arn:aws:cloudwatch:us-east-1:ACCOUNT_ID:alarm:northstar-p2-churn-alert-volume-drop",
+          "arn:aws:cloudwatch:us-east-1:ACCOUNT_ID:alarm:northstar-p3-drift-detected",
+          "arn:aws:cloudwatch:us-east-1:ACCOUNT_ID:alarm:northstar-p3-endpoint-cpu-high",
+          "arn:aws:cloudwatch:us-east-1:ACCOUNT_ID:alarm:northstar-p3-glue-job-failed",
+          "arn:aws:cloudwatch:us-east-1:ACCOUNT_ID:alarm:northstar-p4-endpoint-memory-high",
+          "arn:aws:cloudwatch:us-east-1:ACCOUNT_ID:alarm:northstar-p4-endpoint-4xx-errors"
+        ]
+      }
+    }
+  ]
+}

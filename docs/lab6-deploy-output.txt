@@ -1,0 +1,18 @@
+2026-11-25 17:44:39,261 INFO Found credentials in shared credentials file: ~/.aws/credentials
+2026-11-25 17:44:40,025 INFO data capture destination s3://northstar-dev-data-761641207876/datacapture/
+2026-11-25 17:44:41,169 INFO created model northstar-churn-champion
+2026-11-25 17:44:42,777 INFO created model northstar-churn-canary
+2026-11-25 17:44:43,009 INFO created endpoint config northstar-churn-canary-1795653882
+2026-11-25 17:44:43,465 INFO creating endpoint - expect about 7 minutes
+2026-11-25 17:52:15,898 INFO endpoint InService after 452s
+2026-11-25 17:52:16,436 INFO rollback alarm set at 200000 us (200 ms), 2 evaluation periods
+2026-11-25 17:52:17,170 INFO smoke test canary -> 0.38999149203300476
+2026-11-25 17:54:02,045 INFO observed split over 200 invocations: {'champion': 182, 'canary': 18}
+2026-11-25 17:54:02,050 INFO canary live. production plan calls for a 48-hour window; the lab observes 60 minutes. Document that gap in docs/lab5-deployment-plan.md.
+{
+  "observed_split": {
+    "champion": 182,
+    "canary": 18
+  },
+  "endpoint": "northstar-churn-prod"
+}
