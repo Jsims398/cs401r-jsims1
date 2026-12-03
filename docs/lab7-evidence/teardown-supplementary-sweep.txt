@@ -1,0 +1,20 @@
+Lab 7 supplementary teardown sweep (read-only) - started 2026-12-03T03:22:19Z
+region | endpoints endpoint-configs models monitoring-schedules running-processing-jobs autoscaling-targets anomaly-detectors nat-gateways(non-deleted) unattached-EIPs
+ap-south-1 | 0 0 0 0 0 0 0 0 0 | clean
+eu-north-1 | 0 0 0 0 0 0 0 0 0 | clean
+eu-west-3 | 0 0 0 0 0 0 0 0 0 | clean
+eu-west-2 | 0 0 0 0 0 0 0 0 0 | clean
+eu-west-1 | 0 0 0 0 0 0 0 0 0 | clean
+ap-northeast-3 | 0 0 0 0 0 0 0 0 0 | clean
+ap-northeast-2 | 0 0 0 0 0 0 0 0 0 | clean
+ap-northeast-1 | 0 0 0 0 0 0 0 0 0 | clean
+ca-central-1 | 0 0 0 0 0 0 0 0 0 | clean
+sa-east-1 | 0 0 0 0 0 0 0 0 0 | clean
+ap-southeast-1 | 0 0 0 0 0 0 0 0 0 | clean
+ap-southeast-2 | 0 0 0 0 0 0 0 0 0 | clean
+eu-central-1 | 0 0 0 0 0 0 0 0 0 | clean
+us-east-1 | 0 0 0 0 0 0 0 0 0 | clean
+us-east-2 | 0 0 0 0 0 0 0 0 0 | clean
+us-west-1 | 0 0 0 0 0 0 0 0 0 | clean
+us-west-2 | 0 0 0 0 0 0 0 0 0 | clean
+finished 2026-12-03T03:26:08Z

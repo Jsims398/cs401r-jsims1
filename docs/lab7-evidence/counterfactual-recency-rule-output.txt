@@ -1,0 +1,5 @@
+rows 163255  customers with history 11198  90-day churn rate 0.3012  churners 3373
+rule days_since_last_purchase > 30: flags 5096 (45.5%), catches 2494 churners = recall 0.7394, precision 0.4894
+rule days_since_last_purchase > 60: flags 3020 (27.0%), catches 1924 churners = recall 0.5704, precision 0.6371
+rule days_since_last_purchase > 90: flags 2105 (18.8%), catches 1597 churners = recall 0.4735, precision 0.7587
+top 10% by recency (n=1120): recall 0.3140, precision 0.9455, ceiling at this base rate 0.3320
